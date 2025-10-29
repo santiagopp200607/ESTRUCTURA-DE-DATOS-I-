@@ -1,0 +1,26 @@
+using System;
+class MatrizEjemple
+{
+     static void Main()
+{
+ 
+ int[,]Matriz=new int[2,3];
+ Matriz[0,0]=10;
+ Matriz[0,1]=20;
+ Matriz[0,2]=30;
+ Matriz[1,0]=40;
+ Matriz[1,1]=50;
+ Matriz[1,2]=60;
+ 
+ Console.WriteLine("contenido de la matriz:");
+ for (int fila=0;fila<2;fila++)
+ {
+ 
+   for (int columna=0;columna<3;columna++)
+   Console.Write(Matriz[fila,columna]+"");
+   Console.WriteLine();
+ }
+    
+}
+    
+}

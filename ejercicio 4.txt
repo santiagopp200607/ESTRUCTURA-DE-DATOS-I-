@@ -1,0 +1,15 @@
+Console.WriteLine("Digita 1, 2, 3 o 4"); 
+    int op = Convert.ToInt32(Console.ReadLine()); 
+
+    if ((op == 1) || (op==2)){
+      Console.WriteLine("10000"); 
+    }
+    
+    
+    if (op == 3 || op==4){
+      Console.WriteLine("20000"); 
+    }
+
+    if (op <0 || op>4){
+      Console.WriteLine("Error"); 
+    }

@@ -1,0 +1,194 @@
+
+
+
+ejercicio 1
+
+using System;
+using System.Collections.Generic;
+
+class Programa
+{
+    static void Main()
+    {
+        List<string> tareas = new List<string>();
+        bool salir = false;
+
+        while (!salir)
+        {
+            Console.WriteLine("\n=== SISTEMA DE GESTIÓN DE TAREAS ===");
+            Console.WriteLine("1. Ver tareas pendientes");
+            Console.WriteLine("2. Agregar nueva tarea");
+            Console.WriteLine("3. Marcar tarea como completada");
+            Console.WriteLine("4. Salir");
+            Console.Write("Seleccione una opción: ");
+            string opcion = Console.ReadLine();
+
+            if (opcion == "1")
+            {
+                int i = 0;
+                if (tareas.Count == 0)
+                {
+                    Console.WriteLine("No tienes tareas pendientes.");
+                }
+                else
+                {
+                    while (i < tareas.Count)
+                    {
+                        Console.WriteLine((i + 1) + ". " + tareas[i]);
+                        i++;
+                    }
+                }
+            }
+            else if (opcion == "2")
+            {
+                Console.Write("Ingrese la nueva tarea: ");
+                string nueva = Console.ReadLine();
+                if (nueva != "")
+                {
+                    tareas.Add(nueva);
+                    Console.WriteLine("Tarea agregada con éxito.");
+                }
+                else
+                {
+                    Console.WriteLine("No se agregó nada.");
+                }
+            }
+            else if (opcion == "3")
+            {
+                if (tareas.Count == 0)
+                {
+                    Console.WriteLine("No hay tareas para completar.");
+                }
+                else
+                {
+                    int j = 0;
+                    while (j < tareas.Count)
+                    {
+                        Console.WriteLine((j + 1) + ". " + tareas[j]);
+                        j++;
+                    }
+
+                    Console.Write("Ingrese el número de la tarea a eliminar: ");
+                    string entrada = Console.ReadLine();
+                    int num;
+                    if (int.TryParse(entrada, out num))
+                    {
+                        if (num >= 1 && num <= tareas.Count)
+                        {
+                            tareas.RemoveAt(num - 1);
+                            Console.WriteLine("Tarea eliminada correctamente.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Número fuera de rango.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Entrada inválida.");
+                    }
+                }
+            }
+            else if (opcion == "4")
+            {
+                Console.WriteLine("Saliendo del programa...");
+                salir = true;
+            }
+            else
+            {
+                Console.WriteLine("Opción no válida.");
+            }
+        }
+    }
+}
+
+
+
+caso numero 2
+using System;
+using System.Collections.Generic;
+
+class Programa2
+{
+    static void Main()
+    {
+        List<double> notas = new List<double>();
+        double nota = 0;
+
+        Console.WriteLine("PROCESADOR DE CALIFICACIONES");
+        Console.WriteLine("Ingrese calificaciones entre 0 y 100.");
+        Console.WriteLine("Escriba -1 para terminar.\n");
+
+        while (true)
+        {
+            Console.Write("Ingrese una nota: ");
+            string entrada = Console.ReadLine();
+            double valor;
+            if (double.TryParse(entrada, out valor))
+            {
+                if (valor == -1)
+                {
+                    break;
+                }
+
+                if (valor >= 0 && valor <= 100)
+                {
+                    notas.Add(valor);
+                }
+                else
+                {
+                    Console.WriteLine("Valor fuera del rango 0-100.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Entrada inválida.");
+            }
+        }
+
+        if (notas.Count == 0)
+        {
+            Console.WriteLine("\nNo se ingresaron calificaciones.");
+        }
+        else
+        {
+            int i = 0;
+            double suma = 0;
+            double mayor = notas[0];
+            double menor = notas[0];
+            int aprobados = 0;
+
+            while (i < notas.Count)
+            {
+                double n = notas[i];
+                suma = suma + n;
+
+                if (n > mayor)
+                {
+                    mayor = n;
+                }
+                if (n < menor)
+                {
+                    menor = n;
+                }
+                if (n >= 70)
+                {
+                    aprobados = aprobados + 1;
+                }
+                i++;
+            }
+
+            double promedio = suma / notas.Count;
+
+            Console.WriteLine("\n RESULTADOS");
+            Console.WriteLine("Cantidad de notas: " + notas.Count);
+            Console.WriteLine("Suma total: " + suma);
+            Console.WriteLine("Promedio: " + promedio);
+            Console.WriteLine("Nota más alta: " + mayor);
+            Console.WriteLine("Nota más baja: " + menor);
+            Console.WriteLine("Aprobados (>=70): " + aprobados);
+        }
+
+        Console.WriteLine("\nFin del programa.");
+    }
+}

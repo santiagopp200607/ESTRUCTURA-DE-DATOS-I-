@@ -1,0 +1,11 @@
+using System;
+class HelloWorld {
+  static void Main() {
+      
+      float D =5/2;
+      Console.Write("la Div es"+D);
+      
+      
+   }
+   
+}   

@@ -1,0 +1,121 @@
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.Tracing;
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        int op;
+        bool Activador = true;
+        
+        List<double> Calificaciones = new List<double>(){3.3, 4.5, 5.0};
+        
+        while (Activador){
+        Console.WriteLine("-----------------Menu de tareas----------------");
+        Console.WriteLine("Digita el nùmero de las siguientes opciones :");
+        Console.WriteLine("1. Agregar calificacion: ");
+        Console.WriteLine("2. Eliminar calificacion:");
+        Console.WriteLine("3. Buscar calificacion :");
+        Console.WriteLine("4. Ordenar calificaciones :");
+        Console.WriteLine("5. Mostrar todas las calificaciones :");
+        Console.WriteLine("6. Salir :");
+        
+            if(int.TryParse(Console.ReadLine(), out op)){
+                switch (op){
+                    case 1:
+                        Console.WriteLine("Digite la calificacion que desea agregar.");
+                        if (double.TryParse(Console.ReadLine(), out double cali))
+                        {
+                            Calificaciones.Add(cali);
+                            Console.WriteLine($"Has agregado la nota {cali}");
+                        }
+                        else
+                        {
+                            Console.Write("No es una nota valida.\n");
+                        }
+                        break;
+
+                    case 2:
+                        Console.WriteLine("Digite la calificación que desea eliminar");
+                        if (double.TryParse(Console.ReadLine(), out double eliminar))
+                        {
+                            if (Calificaciones.Remove(eliminar))
+                            {
+                                Console.WriteLine($"Eliminaste la calificación {eliminar}");
+                                
+                            }
+                            else
+                            {
+                                Console.WriteLine($"La calificación {eliminar} no existe");
+                                
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No digito una nota valida.");
+                        }
+                        break;
+
+                    case 3:
+                        Console.WriteLine("Digite la calificación que desea buscar. ");
+                        if (double.TryParse(Console.ReadLine(), out double buscarCali))
+                        {
+                            if (Calificaciones.Contains(buscarCali))
+                            {
+                                Console.WriteLine($"La calificación {buscarCali} si existe.");  
+                            }
+                            else
+                            {
+                                Console.WriteLine($"La calificación {buscarCali} no existe.");  
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine($"La nota es invalida.");
+                        }
+
+                        break;
+
+                    case 4:
+                        List<double> ListaOrd = new List<double>(Calificaciones);
+                        int cont = 0;
+                        ListaOrd.Sort();
+                        Console.WriteLine("---------------Lista Ordenada-------------------");
+                        foreach (double i in ListaOrd)
+                        {
+                            cont++;
+                            Console.WriteLine(cont + ". " + i);
+                        }
+                        break;
+                    
+                    case 5:
+                        Mostrar(Calificaciones);
+                    break;
+                
+                    case 6:
+                    Console.WriteLine("Digitaste salir: ");
+                    Activador = false;
+                    break;
+                    
+                    default:
+                    Console.WriteLine("Opciòn Invalida");
+                    break;
+                }
+            }
+            else{
+                Console.WriteLine("No digitaste un numero.");
+            }
+        }
+        
+    }
+    public static void Mostrar(List<double> Lista)
+    {
+        Console.WriteLine("---------------Lista de Calificaciones---------------");
+        int cont1 = 0;
+        foreach (double i in Lista){
+            cont1++;
+            Console.WriteLine($"{cont1}. {i}");
+        }
+    }
+}
